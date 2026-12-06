@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AddToCart } from "@/components/cart/AddToCart";
 import { ZoomImage } from "@/components/ZoomImage";
 import { CallButtons } from "@/components/CallButtons";
+import { HomeGallery } from "@/components/HomeGallery";
 import { buildMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PRODUCTS, getProduct } from "@/lib/products";
@@ -215,13 +216,7 @@ export default function HomePage() {
         </section>
 
         <section aria-label="Slike" className="container-x pt-16">
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {GALLERY.map((g) => (
-              <li key={g.src} className="relative aspect-square overflow-hidden rounded-2xl">
-                <ZoomImage src={g.src} alt={g.alt} sizes="(min-width: 640px) 50vw, 100vw" />
-              </li>
-            ))}
-          </ul>
+          <HomeGallery images={GALLERY} />
         </section>
 
         <section id="porucivanje" className="container-x scroll-mt-20 py-16 text-center">
