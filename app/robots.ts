@@ -6,8 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Disallow admin i privatne stranice:
-      // disallow: ["/admin/", "/api/"],
+      disallow: "/api/",
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

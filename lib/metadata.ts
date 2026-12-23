@@ -38,7 +38,7 @@ export function buildMetadata({
 }: BuildMetadataOptions = {}): Metadata {
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const canonicalUrl = url ?? SITE_URL;
-  const ogImage = image ?? `${SITE_URL}/og-image.png`; // Dodaj og-image.png u /public
+  const ogImage = image ?? `${SITE_URL}/slike/jazavac-suma.webp`;
 
   return {
     // bez sufiksa: sufiks dodaje template iz layout.tsx
@@ -54,14 +54,8 @@ export function buildMetadata({
       url: canonicalUrl,
       siteName: SITE_NAME,
       type,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: fullTitle,
-        },
-      ],
+      locale: "sr_RS",
+      images: [{ url: ogImage, alt: fullTitle }],
       ...(publishedTime && { publishedTime }),
     },
     twitter: {

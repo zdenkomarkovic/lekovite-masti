@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { AddToCart } from "@/components/cart/AddToCart";
 import { ProductGallery } from "@/components/ProductGallery";
 import { CallButtons } from "@/components/CallButtons";
-import { PHONE_DISPLAY, PHONE_TEL, SITE_URL } from "@/lib/constants";
+import { PHONE_DISPLAY, PHONE_TEL, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { PRODUCTS, getProduct } from "@/lib/products";
 import { DETAILS } from "@/lib/product-details";
 
@@ -44,6 +44,8 @@ export default async function ProductPage({ params }: Props) {
           "@type": "Product",
           name: p.name,
           description: p.short,
+          sku: p.slug,
+          brand: { "@type": "Brand", name: SITE_NAME },
           ...(p.image.src && { image: `${SITE_URL}${p.image.src}` }),
           ...(p.price && {
             offers: {
@@ -54,6 +56,17 @@ export default async function ProductPage({ params }: Props) {
               url: `${SITE_URL}/masti/${p.slug}`,
             },
           }),
+        }}
+      />
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { name: "Početna", item: SITE_URL },
+            { name: p.name, item: `${SITE_URL}/masti/${p.slug}` },
+          ].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
         }}
       />
 

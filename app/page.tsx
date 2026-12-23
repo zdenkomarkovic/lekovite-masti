@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PRODUCTS, getProduct } from "@/lib/products";
 import { HOW_TO, PRECAUTIONS, USES } from "@/lib/uses";
 import {
+  CONTACT_EMAIL,
   GALLERY,
   PHONE_DISPLAY,
   PHONE_TEL,
@@ -34,6 +35,10 @@ export default function HomePage() {
           name: SITE_NAME,
           url: SITE_URL,
           telephone: "+381621211857",
+          email: CONTACT_EMAIL,
+          logo: `${SITE_URL}/logo.png`,
+          priceRange: "1000–2000 RSD",
+          areaServed: "RS",
           description: SITE_DESCRIPTION,
           image: `${SITE_URL}/slike/jazavac-suma.webp`,
         }}
