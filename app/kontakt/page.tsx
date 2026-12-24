@@ -1,7 +1,7 @@
 import { buildMetadata } from "@/lib/metadata";
 import { CallButtons } from "@/components/CallButtons";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_TEL, SITE_URL } from "@/lib/constants";
+import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, PHONE_DISPLAY, PHONE_TEL, SITE_URL } from "@/lib/constants";
 
 export const metadata = buildMetadata({
   title: "Kontakt",
@@ -31,6 +31,12 @@ export default function ContactPage() {
             Email:{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-forest">
               {CONTACT_EMAIL}
+            </a>
+          </p>
+          <p className="mt-2 break-words">
+            Instagram:{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-forest">
+              {INSTAGRAM_HANDLE}
             </a>
           </p>
           <p className="mt-4 text-bark-soft">

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_TEL, SITE_NAME } from "@/lib/constants";
+import { CONTACT_EMAIL, INSTAGRAM_URL, PHONE_DISPLAY, PHONE_TEL, SITE_NAME } from "@/lib/constants";
 import { PRODUCTS } from "@/lib/products";
+import { InstagramIcon } from "@/components/InstagramIcon";
 
 const PAGES = [
   { href: "/", label: "Početna" },
@@ -67,6 +68,15 @@ export function Footer() {
           </a>
           <a href={`mailto:${CONTACT_EMAIL}`} className={`mt-1 block break-all text-sm ${link}`}>
             {CONTACT_EMAIL}
+          </a>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`mt-3 flex items-center justify-center gap-2 sm:justify-start ${link}`}
+          >
+            <InstagramIcon />
+            Instagram
           </a>
           <a
             href={`sms:${PHONE_TEL}`}

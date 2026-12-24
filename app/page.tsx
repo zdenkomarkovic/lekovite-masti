@@ -11,6 +11,7 @@ import { HOW_TO, PRECAUTIONS, USES } from "@/lib/uses";
 import {
   CONTACT_EMAIL,
   GALLERY,
+  INSTAGRAM_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
   SITE_DESCRIPTION,
@@ -37,6 +38,7 @@ export default function HomePage() {
           telephone: "+381621211857",
           email: CONTACT_EMAIL,
           logo: `${SITE_URL}/logo.png`,
+          sameAs: [INSTAGRAM_URL],
           priceRange: "1000–2000 RSD",
           areaServed: "RS",
           description: SITE_DESCRIPTION,
