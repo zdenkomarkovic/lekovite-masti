@@ -7,18 +7,17 @@ import { AddToCart } from "@/components/cart/AddToCart";
 import { ProductGallery } from "@/components/ProductGallery";
 import { CallButtons } from "@/components/CallButtons";
 import { PHONE_DISPLAY, PHONE_TEL, SITE_NAME, SITE_URL } from "@/lib/constants";
-import { PRODUCTS, getProduct } from "@/lib/products";
-import { DETAILS } from "@/lib/product-details";
+import { getProduct, getProducts } from "@/lib/get-products";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProduct(slug);
+  const p = await getProduct(slug);
   if (!p) return {};
   return buildMetadata({
     title: p.name,
@@ -30,11 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const p = getProduct(slug);
+  const p = await getProduct(slug);
   if (!p) notFound();
 
-  const detail = DETAILS[p.slug];
-  const others = PRODUCTS.filter((x) => x.slug !== slug);
+  const detail = p.detail;
+  const others = (await getProducts()).filter((x) => x.slug !== slug);
+  const imageUrl = p.image.src && new URL(p.image.src, SITE_URL).href;
 
   return (
     <main>
@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: Props) {
           description: p.short,
           sku: p.slug,
           brand: { "@type": "Brand", name: SITE_NAME },
-          ...(p.image.src && { image: `${SITE_URL}${p.image.src}` }),
+          ...(imageUrl && { image: imageUrl }),
           ...(p.price && {
             offers: {
               "@type": "Offer",
@@ -94,8 +94,8 @@ export default async function ProductPage({ params }: Props) {
           </p>
 
           <div className="mt-6 space-y-4">
-            {p.intro.map((t) => (
-              <p key={t}>{t}</p>
+            {p.intro.map((t, i) => (
+              <p key={i}>{t}</p>
             ))}
           </div>
 
@@ -125,6 +125,7 @@ export default async function ProductPage({ params }: Props) {
 
       {detail && (
         <>
+          {detail.uses.length > 0 && (
           <section className="bg-parchment">
             <div className="container-x py-12">
               <h2 className="text-center text-3xl font-bold">Za šta se koristi</h2>
@@ -148,6 +149,7 @@ export default async function ProductPage({ params }: Props) {
               </div>
             </div>
           </section>
+          )}
 
           {detail.how.length > 0 && (
             <section className="bg-forest text-cream">

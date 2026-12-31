@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CONTACT_EMAIL, INSTAGRAM_URL, PHONE_DISPLAY, PHONE_TEL, SITE_NAME } from "@/lib/constants";
-import { PRODUCTS } from "@/lib/products";
+import { getProducts } from "@/lib/get-products";
 import { InstagramIcon } from "@/components/InstagramIcon";
 
 const PAGES = [
@@ -16,7 +16,9 @@ const PAGES = [
 const heading = "mb-4 text-lg font-bold text-cream";
 const link = "transition hover:text-honey";
 
-export function Footer() {
+export async function Footer() {
+  const products = await getProducts();
+
   return (
     <footer className="border-t-4 border-honey bg-bark text-cream/75">
       <div className="container-x grid gap-10 py-12 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
@@ -37,7 +39,7 @@ export function Footer() {
         <nav aria-label="Proizvodi">
           <h2 className={heading}>Proizvodi</h2>
           <ul className="space-y-2">
-            {PRODUCTS.map((p) => (
+            {products.map((p) => (
               <li key={p.slug}>
                 <Link href={`/masti/${p.slug}`} className={link}>
                   {p.name}

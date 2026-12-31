@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { orderSchema } from "@/lib/validations";
 import { isRateLimited, sendMail } from "@/lib/mail";
-import { getProduct } from "@/lib/products";
+import { getFreshProducts } from "@/lib/get-products";
 
 // POST /api/order - porudzbina iz korpe
 
@@ -20,10 +20,13 @@ export async function POST(request: Request) {
   const { items, name, phone, email, address, city, zip, note } = parsed.data;
 
   // Cene se uvek racunaju na serveru, nikad se ne uzimaju od klijenta
+  const products = await getFreshProducts().catch(() => null);
+  if (!products) return fail("Porudžbina nije poslata. Pozovite ili pošaljite SMS.", 502);
+
   let total = 0;
   const lines: string[] = [];
   for (const { slug, qty } of items) {
-    const p = getProduct(slug);
+    const p = products.find((x) => x.slug === slug);
     if (!p?.price) return fail("Neki proizvod iz korpe više nije dostupan.", 400);
     total += p.price * qty;
     lines.push(`- ${p.name} (${p.size}) x ${qty} = ${din(p.price * qty)}`);

@@ -1,3 +1,8 @@
+// Tipovi i početni proizvodi. Pravi podaci se uređuju u Sanity Studiju (/studio);
+// ovo se koristi samo za prvo ubacivanje i dok Sanity nema nijedan proizvod.
+// Relativan import: fajl koristi i Sanity CLI skripta.
+import { DETAILS, type Detail } from "./product-details";
+
 export type Img = { src: string; alt: string; position?: string };
 
 export type Product = {
@@ -15,9 +20,12 @@ export type Product = {
   gallery: Img[];
   intro: string[];
   benefits?: string[];
+  detail?: Detail;
 };
 
-export const PRODUCTS: Product[] = [
+export type CartProduct = Pick<Product, "slug" | "name" | "size" | "price" | "image">;
+
+const BASE: Product[] = [
   {
     slug: "guscija-mast",
     name: "Guščija mast",
@@ -167,6 +175,7 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export function getProduct(slug: string) {
-  return PRODUCTS.find((p) => p.slug === slug);
-}
+export const DEFAULT_PRODUCTS: Product[] = BASE.map((p) => ({
+  ...p,
+  detail: DETAILS[p.slug],
+}));

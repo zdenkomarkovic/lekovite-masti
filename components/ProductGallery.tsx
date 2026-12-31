@@ -56,7 +56,7 @@ export function ProductGallery({ images }: { images: Img[] }) {
       {many && (
         <ul className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
           {images.map((img, i) => (
-            <li key={img.src}>
+            <li key={i}>
               <button
                 type="button"
                 onClick={() => setActive(i)}

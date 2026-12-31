@@ -6,7 +6,7 @@ import { CallButtons } from "@/components/CallButtons";
 import { HomeGallery } from "@/components/HomeGallery";
 import { buildMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { PRODUCTS, getProduct } from "@/lib/products";
+import { getProducts } from "@/lib/get-products";
 import { HOW_TO, PRECAUTIONS, USES } from "@/lib/uses";
 import {
   CONTACT_EMAIL,
@@ -26,7 +26,10 @@ export const metadata = buildMetadata({
 
 const fmt = (n: number) => n.toLocaleString("sr-RS");
 
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await getProducts();
+  const names = new Map(products.map((p) => [p.slug, p.name]));
+
   return (
     <>
       <JsonLd
@@ -92,7 +95,7 @@ export default function HomePage() {
           </p>
 
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCTS.map((p) => (
+            {products.map((p) => (
               <li
                 key={p.slug}
                 className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-bark/5 transition hover:shadow-xl"
@@ -101,7 +104,7 @@ export default function HomePage() {
                 href={`/masti/${p.slug}`}
                 className="group flex flex-1 flex-col"
               >
-                <div className="relative aspect-[4/3] bg-parchment">
+                <div className="relative aspect-square bg-parchment">
                   {p.image.src ? (
                     <Image
                       src={p.image.src}
@@ -169,13 +172,13 @@ export default function HomePage() {
                     ))}
                   </ul>
                   <ul className="mt-auto flex flex-wrap gap-2 pt-5">
-                    {u.products.map((slug) => (
+                    {u.products.filter((slug) => names.has(slug)).map((slug) => (
                       <li key={slug}>
                         <Link
                           href={`/masti/${slug}`}
                           className="inline-block rounded-full bg-cream px-3 py-1 text-sm font-semibold text-forest transition hover:bg-honey hover:text-white"
                         >
-                          {getProduct(slug)?.name}
+                          {names.get(slug)}
                         </Link>
                       </li>
                     ))}

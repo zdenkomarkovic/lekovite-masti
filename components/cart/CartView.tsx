@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./CartContext";
-import { getProduct } from "@/lib/products";
 import { MAX_QTY, orderSchema } from "@/lib/validations";
 import { postForm } from "@/lib/post-form";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/constants";
@@ -15,7 +14,7 @@ const qtyButton =
   "h-9 w-9 rounded-full bg-parchment text-xl font-bold leading-none hover:bg-honey/40 disabled:opacity-40";
 
 export function CartView() {
-  const { items, total, ready, setQty, remove, clear } = useCart();
+  const { items, total, ready, setQty, remove, clear, getProduct } = useCart();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);

@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CallButtons } from "@/components/CallButtons";
-import { PRODUCTS } from "@/lib/products";
+import { useCart } from "@/components/cart/CartContext";
 
 type Props = { items: { href: string; label: string }[] };
 
 export function MobileMenu({ items }: Props) {
   const [open, setOpen] = useState(false);
+  const { products } = useCart();
   const pathname = usePathname();
   const close = () => setOpen(false);
 
@@ -74,7 +75,7 @@ export function MobileMenu({ items }: Props) {
 
               <p className="mt-5 text-sm font-bold uppercase tracking-widest text-honey">Naše masti</p>
               <ul className="mt-3 grid grid-cols-2 gap-2">
-                {PRODUCTS.map((p) => (
+                {products.map((p) => (
                   <li key={p.slug}>
                     <Link
                       href={`/masti/${p.slug}`}

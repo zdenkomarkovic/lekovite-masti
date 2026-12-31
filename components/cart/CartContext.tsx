@@ -1,12 +1,14 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { getProduct } from "@/lib/products";
+import type { CartProduct } from "@/lib/products";
 import { MAX_QTY } from "@/lib/validations";
 
 export type CartItem = { slug: string; qty: number };
 
 type Cart = {
+  products: CartProduct[];
+  getProduct: (slug: string) => CartProduct | undefined;
   items: CartItem[];
   count: number;
   total: number;
@@ -23,30 +25,37 @@ const CartContext = createContext<Cart | null>(null);
 
 const clamp = (n: number) => Math.min(MAX_QTY, Math.max(1, Math.floor(n)));
 
-function load(): CartItem[] {
+function load(products: CartProduct[]): CartItem[] {
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
     if (!Array.isArray(raw)) return [];
     return raw.filter(
-      (i): i is CartItem => Boolean(getProduct(i?.slug)?.price) && Number.isFinite(i?.qty)
+      (i): i is CartItem =>
+        products.some((p) => p.slug === i?.slug && p.price) && Number.isFinite(i?.qty)
     );
   } catch {
     return [];
   }
 }
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
+export function CartProvider({
+  products,
+  children,
+}: {
+  products: CartProduct[];
+  children: React.ReactNode;
+}) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setItems(load());
+    setItems(load(products));
     setReady(true);
     // sinhronizacija izmedju tabova
-    const sync = (e: StorageEvent) => e.key === KEY && setItems(load());
+    const sync = (e: StorageEvent) => e.key === KEY && setItems(load(products));
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, []);
+  }, [products]);
 
   useEffect(() => {
     if (!ready) return;
@@ -55,7 +64,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, [items, ready]);
 
+  const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
   const cart: Cart = {
+    products,
+    getProduct,
     items,
     ready,
     count: items.reduce((s, i) => s + i.qty, 0),

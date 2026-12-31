@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
-import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
-import { Header } from "@/components/layout/Header";
-import { CartProvider } from "@/components/cart/CartContext";
-import { Footer } from "@/components/layout/Footer";
 
 const serif = Playfair_Display({
   subsets: ["latin", "latin-ext"],
@@ -40,13 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="sr" className={`${serif.variable} ${sans.variable}`}>
-      <body>
-        <CartProvider>
-          <Header />
-          {children}
-          <Footer />
-        </CartProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
