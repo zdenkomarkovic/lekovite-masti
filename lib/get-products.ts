@@ -6,7 +6,7 @@ import { apiVersion, dataset, projectId } from "@/sanity/env";
 import { DEFAULT_PRODUCTS, type Img, type Product } from "./products";
 
 /** Izmene iz Studija se vide na sajtu posle najviše ovoliko sekundi */
-const REVALIDATE = 60;
+export const REVALIDATE = 60;
 
 const QUERY = `*[_type == "product" && defined(slug.current)]
   | order(coalesce(order, 9999) asc, _createdAt asc) {
@@ -14,7 +14,7 @@ const QUERY = `*[_type == "product" && defined(slug.current)]
     image, gallery, intro, benefits, uses, how, care
   }`;
 
-type SanityImage = {
+export type SanityImage = {
   asset?: { _ref: string };
   alt?: string;
   hotspot?: { x: number; y: number };
@@ -36,11 +36,11 @@ type Row = {
   care?: string[];
 };
 
-const client = projectId
+export const client = projectId
   ? createClient({ projectId, dataset, apiVersion, useCdn: false })
   : null;
 
-function toImg(source: SanityImage, fallbackAlt: string): Img {
+export function toImg(source: SanityImage, fallbackAlt: string): Img {
   const src = imageUrlBuilder({ projectId, dataset })
     .image(source)
     .width(1600)

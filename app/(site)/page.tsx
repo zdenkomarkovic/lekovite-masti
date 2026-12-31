@@ -7,10 +7,10 @@ import { HomeGallery } from "@/components/HomeGallery";
 import { buildMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getProducts } from "@/lib/get-products";
-import { HOW_TO, PRECAUTIONS, USES } from "@/lib/uses";
+import { getGallery, getUsesSection } from "@/lib/get-home";
+import { HOW_TO, PRECAUTIONS } from "@/lib/uses";
 import {
   CONTACT_EMAIL,
-  GALLERY,
   INSTAGRAM_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
@@ -27,7 +27,11 @@ export const metadata = buildMetadata({
 const fmt = (n: number) => n.toLocaleString("sr-RS");
 
 export default async function HomePage() {
-  const products = await getProducts();
+  const [products, uses, gallery] = await Promise.all([
+    getProducts(),
+    getUsesSection(),
+    getGallery(),
+  ]);
   const names = new Map(products.map((p) => [p.slug, p.name]));
 
   return (
@@ -152,20 +156,18 @@ export default async function HomePage() {
 
         <section id="upotreba" className="scroll-mt-20 bg-forest text-cream">
           <div className="container-x py-16">
-            <h2 className="text-center text-3xl font-bold sm:text-4xl">Za šta su masti</h2>
-            <p className="mx-auto mt-4 max-w-3xl text-center text-lg text-cream/85">
-              Domaće masti od prirodnih sastojaka generacijama se koriste za negu
-              kože, utrljavanje i masažu. Evo za šta se koja najčešće koristi u
-              narodnoj medicini.
-            </p>
+            <h2 className="text-center text-3xl font-bold sm:text-4xl">{uses.heading}</h2>
+            {uses.intro && (
+              <p className="mx-auto mt-4 max-w-3xl text-center text-lg text-cream/85">{uses.intro}</p>
+            )}
             <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {USES.map((u) => (
-                <article key={u.title} className="flex flex-col rounded-2xl bg-white/10 p-6">
+              {uses.cards.map((u, n) => (
+                <article key={n} className="flex flex-col rounded-2xl bg-white/10 p-6">
                   <h3 className="text-xl font-bold">{u.title}</h3>
                   <p className="mt-3 text-cream/85">{u.text}</p>
                   <ul className="mt-4 space-y-1">
-                    {u.items.map((i) => (
-                      <li key={i} className="flex gap-2">
+                    {u.items.map((i, k) => (
+                      <li key={k} className="flex gap-2">
                         <span className="text-honey" aria-hidden>✔</span>
                         {i}
                       </li>
@@ -225,9 +227,11 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section aria-label="Slike" className="container-x pt-16">
-          <HomeGallery images={GALLERY} />
-        </section>
+        {gallery.length > 0 && (
+          <section aria-label="Slike" className="container-x pt-16">
+            <HomeGallery images={gallery} />
+          </section>
+        )}
 
         <section id="porucivanje" className="container-x scroll-mt-20 py-16 text-center">
           <h2 className="text-3xl font-bold sm:text-4xl">Poručivanje i dostava</h2>

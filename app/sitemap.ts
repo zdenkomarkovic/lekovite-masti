@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { GALLERY, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
+import { getGallery } from "@/lib/get-home";
 import { getProducts } from "@/lib/get-products";
 
 export const revalidate = 60;
@@ -9,11 +10,11 @@ const imageUrl = (src: string) => new URL(src, SITE_URL).href.replaceAll("&", "&
 
 // Bez lastModified: datum builda nije datum izmene sadržaja
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const products = await getProducts();
+  const [products, gallery] = await Promise.all([getProducts(), getGallery()]);
   return [
     {
       url: SITE_URL,
-      images: GALLERY.map((g) => `${SITE_URL}${g.src}`),
+      images: gallery.map((g) => imageUrl(g.src)),
     },
     { url: `${SITE_URL}/kontakt` },
     ...products.map((p) => ({

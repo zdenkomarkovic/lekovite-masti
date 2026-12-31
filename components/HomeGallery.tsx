@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Lightbox } from "@/components/Lightbox";
 
-type Item = { src: string; alt: string; wide?: boolean };
+type Item = { src: string; alt: string; wide?: boolean; position?: string };
 
 /** Mreza slika; klik otvara preko celog ekrana gde se prevlaci kroz sve */
 export function HomeGallery({ images }: { images: Item[] }) {
@@ -17,7 +17,7 @@ export function HomeGallery({ images }: { images: Item[] }) {
       <ul className="grid gap-4 sm:grid-cols-2">
         {images.map((g, i) => (
           <li
-            key={g.src}
+            key={i}
             className={`relative overflow-hidden rounded-2xl ${
               g.wide ? "aspect-[1040/402] sm:col-span-2" : "aspect-square"
             }`}
@@ -37,6 +37,7 @@ export function HomeGallery({ images }: { images: Item[] }) {
                 fill
                 sizes={g.wide ? "(min-width: 1152px) 1104px, 100vw" : "(min-width: 640px) 50vw, 100vw"}
                 className="object-cover transition duration-300 group-hover:scale-105"
+                style={{ objectPosition: g.position }}
               />
             </button>
           </li>
